@@ -91,32 +91,32 @@ h2{font:400 clamp(34px,4.4vw,56px)/1.05 "Young Serif",Georgia,serif;margin-top:1
 .chip{height:40px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer;border-radius:999px;transition:background .2s,border-color .2s,color .2s}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
-.card{background:#fbf6ee;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(60,25,5,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:64px 44px}
+/* карточка без коробки: белое фото уходит в бумагу (multiply); блины пуэра обрезаны по кругу */
+.card{display:flex;flex-direction:column}
 .card[hidden]{display:none}
-.card .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#fff}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.04)}
-.card .ph .seal{position:absolute;top:14px;right:14px}
-.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .ph{position:relative;aspect-ratio:1/1;overflow:hidden}
+.card .ph img{position:relative;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.18);-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.22) rotate(-6deg)}
+.card .ph.cake img{transform:none;-webkit-mask-image:none;mask-image:none;clip-path:circle(48%)}
+.card:hover .ph.cake img{transform:rotate(-8deg)}
+.card .head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:8px}
+.card .head .seal{margin-top:2px}
 .kind{font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
-.card h3{font:400 22px/1.2 "Young Serif",Georgia,serif}
-.notes{font-size:14px;color:var(--ink2)}
-.brew{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 2px}
-.brew div{padding:9px 0 8px;text-align:center}
-.brew div + div{border-left:1px solid var(--line)}
-.brew b{display:block;font:400 17px/1.1 "Young Serif",Georgia,serif}
-.brew span{font:400 10px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.sizes{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.size{flex:1 1 auto;min-height:40px;padding:6px 8px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font:400 13px/1.2 Archivo,sans-serif;cursor:pointer;text-align:center}
-.size b{display:block;font-weight:500}
-.size[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.buy{display:flex;gap:8px;align-items:stretch}
-.qty{display:flex;border:1px solid var(--line)}
-.qty button{width:36px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink)}
-.qty output{min-width:28px;display:grid;place-items:center;font-size:15px}
-.add{flex:1;height:44px;border:0;background:var(--ink);color:#fff;font:500 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.card h3{font:400 25px/1.15 "Young Serif",Georgia,serif;margin-top:8px}
+.notes{font-size:15px;color:var(--ink2);margin:6px 0 16px}
+.brew{display:flex;gap:18px;flex-wrap:wrap;margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--line);font:400 12px/1.4 "IBM Plex Mono",monospace;color:var(--ink2)}
+.brew b{font-weight:400;color:var(--ink)}
+.sizes{display:flex;margin-top:16px;border:1px solid var(--ink);border-radius:999px;padding:3px}
+.size{flex:1;height:36px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 13px Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.size:hover{background:rgba(36,22,13,.07)}
+.size[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.buy{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;margin-top:14px}
+.price{font:400 28px/1 "Young Serif",Georgia,serif;white-space:nowrap}
+.qty{display:flex;border:1px solid var(--line);border-radius:999px;height:40px}
+.qty button{width:38px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink)}
+.qty output{min-width:22px;display:grid;place-items:center;font-size:15px}
+.add{grid-column:1/-1;height:46px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
 .add:hover{background:var(--seal)}
 .add.done{background:#3f6b3a}
 .guide-note{margin-top:28px;font:400 12px/1.5 "IBM Plex Mono",monospace;color:var(--ink2)}
@@ -181,7 +181,7 @@ footer a:hover{text-decoration:underline}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.card .ph img{transition:none}.steam{display:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card .ph img{transition:none}.steam{display:none}}
 @media (max-width:980px){
   .steps-c{grid-template-columns:1fr;gap:28px}
   .steps-c::before{left:44px;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid rgba(246,235,220,.18)}
@@ -389,7 +389,7 @@ footer a:hover{text-decoration:underline}
       "panel.label":"Ihre Bestellliste","panel.sub":"Zwischensumme ohne Versand","panel.ig":"Instagram öffnen","panel.empty":"Ihre Bestellliste ist leer.",
       "panel.ph":"Fügen Sie Tees hinzu, um hier Ihre Nachricht zu sehen.","copy":"Bestellung kopieren","copied":"Kopiert","add":"Zur Bestellliste","added":"Hinzugefügt",
       "fewer":"Weniger","more":"Mehr","remove":"Entfernen","size":"Packungsgröße für","loose":"lose Blätter",
-      "temp":"Wasser","leaf":"pro 100 ml","inf":"Aufgüsse","cake":"357-g-Fladen",
+      "temp":"Wasser","leaf":"pro 100 ml","inf":"Aufgüsse","cake":"Fladen 357 g",
       "msg.hi":"Hallo! Ich möchte bestellen:","msg.sub":"Zwischensumme","msg.ex":"ohne Versand",
       "foot.c":"© 2026 Samovar Tea · Österreich","foot.privacy":"Datenschutz","foot.terms":"AGB"
     }
@@ -430,35 +430,36 @@ footer a:hover{text-decoration:underline}
   function cards() {
     grid.innerHTML = TEAS.map((tea, i) => `
       <article class="card" data-f="${tea.f.join(" ")}" data-i="${i}">
-        <div class="ph"><img src="img/${tea.img}.jpg" alt="${esc(tea.n)}, ${t("loose")}" loading="lazy"><span class="seal" aria-hidden="true">${tea.seal}</span></div>
-        <div class="body">
-          <p class="kind">${esc(kind(tea))}</p>
-          <h3>${esc(tea.n)}</h3>
-          <p class="notes">${esc(notes(tea))}</p>
-          <div class="brew">
-            <div><b>${tea.g[0]}</b><span>${t("temp")}</span></div>
-            <div><b>${tea.g[1]}</b><span>${t("leaf")}</span></div>
-            <div><b>${tea.g[2]}</b><span>${t("inf")}</span></div>
-          </div>
-          <div class="sizes" role="group" aria-label="${t("size")} ${esc(tea.n)}">
-            ${tea.s.map(([l, p], j) => `<button class="size" aria-pressed="${j === 0}" data-j="${j}"><b>${esc(sizeLabel(l))}</b>${eur(p)}</button>`).join("")}
-          </div>
-          <div class="buy">
-            <div class="qty"><button aria-label="${t("fewer")}" data-q="-1">−</button><output>1</output><button aria-label="${t("more")}" data-q="1">+</button></div>
-            <button class="add">${t("add")}</button>
-          </div>
+        <div class="ph${tea.f.includes("shu") ? " cake" : ""}"><img src="img/${tea.img}.jpg" alt="${esc(tea.n)}, ${t("loose")}" loading="lazy"></div>
+        <div class="head">
+          <span class="seal" aria-hidden="true">${tea.seal}</span>
+          <div><p class="kind">${esc(kind(tea))}</p><h3>${esc(tea.n)}</h3><p class="notes">${esc(notes(tea))}</p></div>
+        </div>
+        <p class="brew"><span><b>${tea.g[0]}</b> ${t("temp")}</span><span><b>${tea.g[1]}</b> ${t("leaf")}</span><span><b>${tea.g[2]}</b> ${t("inf")}</span></p>
+        <div class="sizes" role="group" aria-label="${t("size")} ${esc(tea.n)}">
+          ${tea.s.map(([l], j) => `<button class="size" aria-pressed="${j === 0}" data-j="${j}">${esc(sizeLabel(l))}</button>`).join("")}
+        </div>
+        <div class="buy">
+          <span class="price" aria-live="polite">${eur(tea.s[0][1])}</span>
+          <div class="qty"><button aria-label="${t("fewer")}" data-q="-1">−</button><output>1</output><button aria-label="${t("more")}" data-q="1">+</button></div>
+          <button class="add">${t("add")}</button>
         </div>
       </article>`).join("");
     const active = document.querySelector('.chip[aria-pressed="true"]').dataset.f;
     grid.querySelectorAll(".card").forEach(c => c.hidden = active !== "all" && !c.dataset.f.split(" ").includes(active));
   }
 
+  // цена в карточке = выбранная фасовка × количество
+  const price = card => {
+    const tea = TEAS[card.dataset.i], j = +card.querySelector('.size[aria-pressed="true"]').dataset.j;
+    card.querySelector(".price").textContent = eur(tea.s[j][1] * +card.querySelector("output").textContent);
+  };
   grid.addEventListener("click", e => {
     const card = e.target.closest(".card"); if (!card) return;
     const size = e.target.closest(".size");
-    if (size) { card.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", b === size)); return; }
+    if (size) { card.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", b === size)); price(card); return; }
     const q = e.target.closest("[data-q]");
-    if (q) { const o = card.querySelector("output"); o.value = o.textContent = Math.max(1, +o.textContent + +q.dataset.q); return; }
+    if (q) { const o = card.querySelector("output"); o.value = o.textContent = Math.max(1, +o.textContent + +q.dataset.q); price(card); return; }
     const add = e.target.closest(".add");
     if (add) {
       const j = +card.querySelector('.size[aria-pressed="true"]').dataset.j, qty = +card.querySelector("output").textContent;
@@ -466,6 +467,7 @@ footer a:hover{text-decoration:underline}
       ex ? ex.q += qty : order.push({i: +card.dataset.i, j, q: qty});
       save(); add.textContent = t("added"); add.classList.add("done");
       setTimeout(() => { add.textContent = t("add"); add.classList.remove("done"); }, 1400);
+      const o = card.querySelector("output"); o.value = o.textContent = 1; price(card);
     }
   });
 
