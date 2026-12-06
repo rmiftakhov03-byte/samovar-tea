@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samovar Tea — Chinese tea from Austria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ember:#1c0c05;      /* край фона */
+  --clay:#7a3410;       /* центр фона, обожжённая глина */
+  --amber:#e09243;      /* акцент, цвет настоя на свету */
+  --cream:#f6ebdc;      /* текст */
+  --muted:#d8b99a;      /* вторичный текст */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ember);color:var(--cream);font:400 16px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 60% 70% at 66% 55%, #9a4615 0%, var(--clay) 28%, #3d1807 62%, var(--ember) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding:22px clamp(16px,4.7vw,68px);background:linear-gradient(to bottom,rgba(20,8,3,.85),rgba(20,8,3,.55) 70%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:400;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:28px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lang{display:flex;border:1px solid rgba(246,235,220,.35)}
+.lang a{padding:8px 12px;font-size:13px;text-decoration:none}
+.lang a[aria-current]{background:var(--cream);color:var(--ember)}
+
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;
+  padding:0 clamp(16px,4.7vw,68px) 56px;gap:24px}
+.copy{max-width:520px;position:relative;z-index:1}
+.eyebrow{font:400 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{font:400 clamp(44px,6.4vw,92px)/1.02 "Young Serif",Georgia,serif;letter-spacing:-.01em;margin:18px 0 22px}
+.lead{font-size:18px;color:var(--muted);max-width:30ch}
+.actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;font:500 14px/1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--cream)}
+.btn.primary{background:var(--cream);color:var(--ember)}
+.btn.primary:hover{background:var(--amber);border-color:var(--amber)}
+.btn.ghost:hover{background:rgba(246,235,220,.1)}
+.now{margin-top:46px;font:400 12px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}
+.now b{font-weight:400;color:var(--cream)}
+
+/* фон hero — зацикленный рендер пиалы (Blender), пиала в кадре на 63% ширины */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% center;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .hero-video{display:none}
+  .hero{background:var(--ember) url("video/hero-poster.jpg") 63% center/cover no-repeat}
+}
+
+@media (max-width:860px){
+  nav .links{display:none}
+  .stage{grid-template-columns:1fr;padding-bottom:40px}
+  .hero-video{height:58svh;object-position:74% center;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+  .stage{padding-top:42svh}
+  @media (prefers-reduced-motion:reduce){.hero{background:var(--ember) url("video/hero-poster.jpg") 74% top/auto 58svh no-repeat}}
+  .copy{text-align:left}
+  .lead{font-size:16px}
+}
+/* ---------- остальная страница ---------- */
+:root{ --porcelain:#f6f1ea; --ink:#22140c; --ink2:#6b5546; --line:#e3d8cb; --clay2:#9a4615; }
+.light{background:var(--porcelain);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4.7vw,68px)}
+section.block{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2,.about h2,.order h2{margin-top:10px;font:400 clamp(34px,4.4vw,56px)/1.05 "Young Serif",Georgia,serif}
+.light .eyebrow{color:var(--clay2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer;border-radius:999px;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--porcelain)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(60,25,5,.45)}
+.card[hidden]{display:none}
+.card .ph{aspect-ratio:1/1;overflow:hidden;background:#fff}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--clay2)}
+.card h3{font:400 22px/1.2 "Young Serif",Georgia,serif}
+.notes{font-size:14px;color:var(--ink2)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.size{flex:1 1 auto;min-height:40px;padding:6px 8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 13px/1.2 Archivo,sans-serif;cursor:pointer;text-align:center}
+.size b{display:block;font-weight:500}
+.size[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.buy{display:flex;gap:8px;align-items:stretch}
+.qty{display:flex;border:1px solid var(--line)}
+.qty button{width:36px;background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink)}
+.qty output{min-width:28px;display:grid;place-items:center;font-size:15px}
+.add{flex:1;height:44px;border:0;background:var(--ink);color:#fff;font:500 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.add:hover{background:var(--clay2)}
+.add.done{background:#3f6b3a}
+.more{font-size:13px;color:var(--ink2);text-underline-offset:3px}
+
+.about{background:var(--ember);color:var(--cream);position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 80% 50%,rgba(154,70,21,.55),transparent 70%);pointer-events:none}
+.about .wrap{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about p:not(.eyebrow){color:var(--muted);font-size:18px;max-width:52ch;margin-top:18px}
+.about h2{margin-top:14px}
+.about a{color:var(--cream);text-underline-offset:4px}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{counter-reset:s;list-style:none;margin:26px 0 22px;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline}
+.steps li::before{content:counter(s);font:400 13px "IBM Plex Mono",monospace;color:var(--clay2);border:1px solid var(--line);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.small{font-size:14px;color:var(--ink2)}
+.ship{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:18px;font-size:15px}
+.panel{background:#fff;border:1px solid var(--line);padding:22px}
+.panel .label{font:400 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.lines{list-style:none;display:grid;gap:10px;min-height:44px}
+.lines li{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;font-size:15px}
+.lines li span{color:var(--ink2);font-size:13px}
+.lines button{border:0;background:none;color:var(--ink2);cursor:pointer;font-size:18px;line-height:1}
+.empty{color:var(--ink2);font-size:15px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.sum strong{font:400 24px "Young Serif",serif}
+textarea{width:100%;min-height:120px;margin-top:18px;border:1px solid var(--line);padding:12px;font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--ink);background:#fbf8f4;resize:vertical}
+.panel .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.panel .row .btn{flex:1;justify-content:center;padding:0 12px;white-space:nowrap;border-color:var(--ink);color:var(--ink)}
+.panel .row .btn.primary{background:var(--ink);color:#fff}
+.panel .row .btn[disabled]{opacity:.4;pointer-events:none}
+
+footer{background:var(--ember);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer nav{all:unset;display:flex;gap:20px}
+footer a{color:var(--cream);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.card .ph img{transition:none}}
+@media (max-width:860px){
+  .about .wrap,.order .wrap{grid-template-columns:1fr}
+  .about img{aspect-ratio:1/1}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true">
+    <source src="video/hero.webm" type="video/webm">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.currentScript.previousElementSibling;
+      v.removeAttribute('autoplay'); v.preload = 'none'; v.pause();
+    }
+  </script>
+  <nav aria-label="Main">
+    <a class="logo" href="#"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M8 12 L24 12 L22 22 Q16 24 10 22 Z"></path><path d="M13 12 L13 8 L19 8 L19 12"></path><circle cx="16" cy="6" r="1.4"></circle><path d="M22 15 L26 15 L26 19 L22 19"></path><path d="M10 24 L22 24 L21 26 L11 26 Z"></path><path d="M14 28 L18 28"></path></svg>Samovar Tea</a>
+    <div class="links"><a href="#teas">Teas</a><a href="#about">About Samovar Tea</a><a href="#order">How to order</a><a href="#">inTEAresting stuff</a></div>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">DE</a></div>
+  </nav>
+
+  <div class="stage">
+    <div class="copy">
+      <p class="eyebrow">Chinese tea · from Austria</p>
+      <h1>Tea, chosen wisely.</h1>
+      <p class="lead">A small selection of teas I enjoy sharing, one cup and one conversation at a time.</p>
+      <div class="actions">
+        <a class="btn primary" href="#teas">Browse teas</a>
+        <a class="btn ghost" href="#order">How to order</a>
+      </div>
+      <p class="now">In the cup: <b>Da Hong Pao</b> — roasted nuts, citrus, honey</p>
+    </div>
+  </div>
+</section>
+<main>
+<section class="block light" id="teas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">The selection</p><h2>Teas</h2></div>
+      <div class="chips" role="group" aria-label="Filter teas">
+        <button class="chip" aria-pressed="true" data-f="all">All teas</button>
+        <button class="chip" aria-pressed="false" data-f="oolong">Oolong</button>
+        <button class="chip" aria-pressed="false" data-f="sheng">Sheng puerh</button>
+        <button class="chip" aria-pressed="false" data-f="shu">Shu puerh</button>
+        <button class="chip" aria-pressed="false" data-f="gaba">Gaba</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">About Samovar Tea</p>
+      <h2>Just me, tea and conversation.</h2>
+      <p>I started Samovar Tea in Austria to share the teas I enjoy with friends and fellow tea drinkers. My selection is small and personal, shaped by a love of tea and the time spent drinking it.</p>
+      <p>There is no big shop behind it. If you have a question, want a recommendation or simply want to talk about tea, write to me on Instagram at <a href="https://instagram.com/alexandergottliebb" target="_blank" rel="noopener">@alexandergottliebb</a>.</p>
+    </div>
+    <img class="reveal" src="img/aleksandr-tea.jpg" alt="Alexander pouring tea from a glass pitcher at a bamboo tea tray" loading="lazy">
+  </div>
+</section>
+
+<section class="block light order" id="order">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">How to order</p>
+      <h2>Order in a message</h2>
+      <ol class="steps">
+        <li><span>Add teas, pack sizes and quantities to your order list.</span></li>
+        <li><span>Press <b>Copy order</b> to copy the summary.</span></li>
+        <li><span>Press <b>Open Instagram</b>, start a message to @alexandergottliebb and paste the summary.</span></li>
+        <li><span>Send the message.</span></li>
+      </ol>
+      <p class="small">I confirm availability and arrange delivery and payment with you on Instagram. No payments are taken on this website, and no messages are sent automatically.</p>
+      <p class="ship">Delivery within the EU only. Austria: EUR 5.00, free from EUR 49.00. Other EU countries: EUR 10.20, free from EUR 99.00.</p>
+    </div>
+    <div class="panel reveal" aria-live="polite">
+      <p class="label">Your order list</p>
+      <ul class="lines" id="lines"></ul>
+      <div class="sum"><span class="small">Subtotal, excluding delivery</span><strong id="subtotal">EUR 0.00</strong></div>
+      <textarea id="msg" readonly aria-label="Order message" placeholder="Add teas to see your message here."></textarea>
+      <div class="row">
+        <button class="btn primary" id="copy" disabled>Copy order</button>
+        <a class="btn ghost" id="ig" href="https://instagram.com/alexandergottliebb" target="_blank" rel="noopener">Open Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Samovar Tea · Austria</span>
+    <nav aria-label="Legal"><a href="#">Impressum</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const TEAS = [
+    {n:"Da Hong Pao", k:"Oolong", f:["oolong"], img:"da-hong-pao-leaves", notes:"Roasted nuts, citrus, honey", s:[["100 g",22],["50 g",12],["25 g",8]]},
+    {n:"Volcanic GABA Oolong", k:"Oolong", f:["oolong","gaba"], img:"tea-4", notes:"Sweet pastries, berries, cinnamon", s:[["100 g",30],["50 g",16],["25 g",9]]},
+    {n:"Amber Gaba Oolong", k:"Oolong", f:["oolong","gaba"], img:"tea-5", notes:"Cranberry, green apple, fruit jelly", s:[["100 g",28],["50 g",15],["25 g",8.5]]},
+    {n:"Ruby GABA Oolong", k:"Oolong", f:["oolong","gaba"], img:"tea-3", notes:"Red berries, chocolate pastries, honeydew melon", s:[["100 g",26],["50 g",14],["25 g",8]]},
+    {n:"GABA Sheng Pu'erh", k:"Puerh", f:["sheng","gaba"], img:"tea-1", notes:"Duchess pear, dried apricots, white raisins", s:[["100 g",32],["50 g",17],["25 g",10]]},
+    {n:"Shu Pu'erh 2018 — taste of Menghai", k:"Puerh", f:["shu"], img:"tea-6", notes:"Nuts, chocolate, peat", s:[["357 g cake",35],["100 g",13],["50 g",7]]},
+    {n:"Shu Pu'erh 2019 Golden Dragon", k:"Puerh", f:["shu"], img:"tea-7", notes:"Dark chocolate, waffles, cherry", s:[["357 g cake",45],["100 g",18],["50 g",10]]},
+  ];
+  const eur = v => "EUR " + v.toFixed(2);
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const grid = document.getElementById("grid");
+  let order = [];
+  try { order = JSON.parse(localStorage.getItem("samovar-order") || "[]"); } catch (e) {}
+
+  grid.innerHTML = TEAS.map((t, i) => `
+    <article class="card reveal" data-f="${t.f.join(" ")}" data-i="${i}">
+      <div class="ph"><img src="img/${t.img}.jpg" alt="${esc(t.n)}, loose leaf" loading="lazy"></div>
+      <div class="body">
+        <p class="kind">${t.k}</p>
+        <h3>${esc(t.n)}</h3>
+        <p class="notes">${esc(t.notes)}</p>
+        <div class="sizes" role="group" aria-label="Pack size for ${esc(t.n)}">
+          ${t.s.map(([l, p], j) => `<button class="size" aria-pressed="${j === 0}" data-j="${j}"><b>${l}</b>${eur(p)}</button>`).join("")}
+        </div>
+        <div class="buy">
+          <div class="qty"><button aria-label="Fewer" data-q="-1">−</button><output>1</output><button aria-label="More" data-q="1">+</button></div>
+          <button class="add">Add to order list</button>
+        </div>
+        <a class="more" href="#">More about this tea</a>
+      </div>
+    </article>`).join("");
+
+  grid.addEventListener("click", e => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const t = TEAS[card.dataset.i];
+    const size = e.target.closest(".size");
+    if (size) { card.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", b === size)); return; }
+    const q = e.target.closest("[data-q]");
+    if (q) { const o = card.querySelector("output"); o.value = o.textContent = Math.max(1, +o.textContent + +q.dataset.q); return; }
+    const add = e.target.closest(".add");
+    if (add) {
+      const j = +card.querySelector('.size[aria-pressed="true"]').dataset.j, qty = +card.querySelector("output").textContent;
+      const ex = order.find(l => l.i == card.dataset.i && l.j === j);
+      ex ? ex.q += qty : order.push({i: +card.dataset.i, j, q: qty});
+      save(); add.textContent = "Added"; add.classList.add("done");
+      setTimeout(() => { add.textContent = "Add to order list"; add.classList.remove("done"); }, 1400);
+    }
+  });
+
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+    grid.querySelectorAll(".card").forEach(card => card.hidden = c.dataset.f !== "all" && !card.dataset.f.split(" ").includes(c.dataset.f));
+  }));
+
+  const lines = document.getElementById("lines"), msg = document.getElementById("msg"), copy = document.getElementById("copy");
+  function save() { try { localStorage.setItem("samovar-order", JSON.stringify(order)); } catch (e) {} render(); }
+  function render() {
+    let sum = 0;
+    lines.innerHTML = order.length ? order.map((l, k) => {
+      const t = TEAS[l.i], [label, p] = t.s[l.j]; sum += p * l.q;
+      return `<li>${esc(t.n)} <span>${label} × ${l.q}</span><b>${eur(p * l.q)}</b><button aria-label="Remove ${esc(t.n)}" data-k="${k}">×</button></li>`;
+    }).join("") : `<li class="empty">Your order list is empty.</li>`;
+    document.getElementById("subtotal").textContent = eur(sum);
+    msg.value = order.length ? "Hello! I'd like to order:\n" + order.map(l => { const t = TEAS[l.i], [label, p] = t.s[l.j]; return `- ${t.n}, ${label} × ${l.q} = ${eur(p * l.q)}`; }).join("\n") + `\nSubtotal: ${eur(sum)} (excluding delivery)` : "";
+    copy.disabled = !order.length;
+  }
+  lines.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { order.splice(+b.dataset.k, 1); save(); } });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(msg.value); } catch (e) { msg.select(); document.execCommand("copy"); }
+    copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy order", 1400);
+  });
+  render();
+
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold: .12}) : null;
+  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+})();
+</script>
+</body>
+</html>
